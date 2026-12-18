@@ -1,0 +1,164 @@
+﻿<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#080e1c">
+    <title>SUPERNOVA | PDS Diary</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+
+<header class="topbar">
+    <div class="brand">
+        <div class="brand-icon">S</div>
+        <div>
+            <h1>SUPERNOVA</h1>
+            <p>PDS DIARY / PERSONAL WORKSPACE</p>
+        </div>
+    </div>
+
+    <div id="db-status" class="status">
+        DB 연결 확인 중
+    </div>
+</header>
+
+<main class="container">
+
+    <div class="privacy-warning" role="note">
+        지금은 로그인이 없어 링크를 아는 사람은 누구나 볼 수 있습니다. 남이 봐도 괜찮은 내용만 넣으세요
+    </div>
+
+    <section class="hero">
+        <div>
+            <p class="eyebrow">PERSONAL PRODUCTIVITY SYSTEM</p>
+            <h2>계획하고, 실행하고, 성장하다.</h2>
+            <p>오늘의 기록을 내일의 발전으로 연결하세요.</p>
+        </div>
+        <div id="current-date"></div>
+    </section>
+
+    <section class="toolbar">
+        <div class="plan-selector">
+            <label for="plan-select">현재 계획</label>
+            <select id="plan-select">
+                <option value="">계획을 선택하세요</option>
+            </select>
+        </div>
+
+        <button id="new-plan-btn" type="button" class="primary">
+            + 새 계획
+        </button>
+
+        <button id="export-btn" type="button" disabled>
+            JSON 내보내기
+        </button>
+    </section>
+
+    <section id="summary-cards" class="summary-grid">
+        <article class="metric">
+            <span>계획된 할 일</span>
+            <strong id="metric-planned">0</strong>
+        </article>
+
+        <article class="metric">
+            <span>완료된 할 일</span>
+            <strong id="metric-completed">0</strong>
+        </article>
+
+        <article class="metric">
+            <span>기한 초과</span>
+            <strong id="metric-overdue">0</strong>
+        </article>
+
+        <article class="metric">
+            <span>막힌 작업</span>
+            <strong id="metric-blockers">0</strong>
+        </article>
+
+        <article class="metric">
+            <span>예상 소요 시간</span>
+            <strong id="metric-estimated">0분</strong>
+        </article>
+
+        <article class="metric">
+            <span>실제 소요 시간</span>
+            <strong id="metric-actual">0분</strong>
+        </article>
+
+        <article class="metric">
+            <span>시간 차이</span>
+            <strong id="metric-difference">0분</strong>
+        </article>
+
+        <article class="metric">
+            <span>완료율</span>
+            <strong id="metric-rate">0%</strong>
+        </article>
+    </section>
+
+    <nav class="tabs" aria-label="PDS 메뉴">
+        <button type="button" class="tab active" data-tab="plan">
+            PLAN / 계획
+        </button>
+
+        <button type="button" class="tab" data-tab="do">
+            DO / 실행
+        </button>
+
+        <button type="button" class="tab" data-tab="see">
+            SEE / 회고
+        </button>
+    </nav>
+
+    <section id="panel-plan" class="panel">
+        <div class="section-heading">
+            <h2>PLAN</h2>
+            <p>목표 및 할 일 관리</p>
+        </div>
+
+        <div id="plan-detail"></div>
+        <div id="task-controls"></div>
+        <div id="task-list"></div>
+    </section>
+
+    <section id="panel-do" class="panel" hidden>
+        <div class="section-heading">
+            <h2>DO</h2>
+            <p>실행 시간 및 장애 요인 기록</p>
+        </div>
+
+        <div id="execution-form"></div>
+        <div id="execution-list"></div>
+    </section>
+
+    <section id="panel-see" class="panel" hidden>
+        <div class="section-heading">
+            <h2>SEE</h2>
+            <p>성과 분석 및 다음 계획 개선</p>
+        </div>
+
+        <div id="review-summary"></div>
+        <div id="review-evidence"></div>
+        <div id="review-form"></div>
+        <div id="review-list"></div>
+    </section>
+
+</main>
+
+<dialog id="modal">
+    <div id="modal-content"></div>
+</dialog>
+
+<div id="toast" role="status" aria-live="polite" hidden></div>
+
+<footer>
+    <p>SUPERNOVA PDS DIARY</p>
+    <p>PLAN · DO · SEE · IMPROVE</p>
+    <p>기준 시간대: Asia/Seoul (KST)</p>
+</footer>
+
+<script type="module" src="/js/app.js"></script>
+
+</body>
+</html>

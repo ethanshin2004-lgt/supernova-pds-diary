@@ -1,0 +1,796 @@
+{
+  "schema": "pds-schema-v2",
+  "project": "SUPERNOVA PDS Diary",
+  "version": 2,
+  "database": {
+    "engine": "PostgreSQL",
+    "provider": "Neon",
+    "persistence": "server"
+  },
+  "dateRules": {
+    "timezone": "Asia/Seoul",
+    "calendarDate": "YYYY-MM-DD",
+    "timestampStorage": "UTC",
+    "timestampFormat": "ISO 8601",
+    "durationUnit": "minutes",
+    "overdueRule": "pending and due_date before today in Asia/Seoul"
+  },
+  "tables": {
+    "plans": {
+      "columns": [
+        {
+          "column_name": "id",
+          "data_type": "uuid",
+          "udt_name": "uuid",
+          "is_nullable": "NO",
+          "column_default": "gen_random_uuid()"
+        },
+        {
+          "column_name": "title",
+          "data_type": "text",
+          "udt_name": "text",
+          "is_nullable": "NO",
+          "column_default": null
+        },
+        {
+          "column_name": "description",
+          "data_type": "text",
+          "udt_name": "text",
+          "is_nullable": "NO",
+          "column_default": "''::text"
+        },
+        {
+          "column_name": "start_date",
+          "data_type": "date",
+          "udt_name": "date",
+          "is_nullable": "NO",
+          "column_default": null
+        },
+        {
+          "column_name": "end_date",
+          "data_type": "date",
+          "udt_name": "date",
+          "is_nullable": "NO",
+          "column_default": null
+        },
+        {
+          "column_name": "priority",
+          "data_type": "text",
+          "udt_name": "text",
+          "is_nullable": "NO",
+          "column_default": null
+        },
+        {
+          "column_name": "success_criteria",
+          "data_type": "text",
+          "udt_name": "text",
+          "is_nullable": "NO",
+          "column_default": null
+        },
+        {
+          "column_name": "estimated_minutes",
+          "data_type": "integer",
+          "udt_name": "int4",
+          "is_nullable": "NO",
+          "column_default": null
+        },
+        {
+          "column_name": "improvement",
+          "data_type": "text",
+          "udt_name": "text",
+          "is_nullable": "NO",
+          "column_default": "''::text"
+        },
+        {
+          "column_name": "version",
+          "data_type": "integer",
+          "udt_name": "int4",
+          "is_nullable": "NO",
+          "column_default": "1"
+        },
+        {
+          "column_name": "created_at",
+          "data_type": "timestamp with time zone",
+          "udt_name": "timestamptz",
+          "is_nullable": "NO",
+          "column_default": "now()"
+        },
+        {
+          "column_name": "updated_at",
+          "data_type": "timestamp with time zone",
+          "udt_name": "timestamptz",
+          "is_nullable": "NO",
+          "column_default": "now()"
+        },
+        {
+          "column_name": "deleted_at",
+          "data_type": "timestamp with time zone",
+          "udt_name": "timestamptz",
+          "is_nullable": "YES",
+          "column_default": null
+        }
+      ],
+      "constraints": [
+        {
+          "constraint_name": "plans_check",
+          "definition": "CHECK ((end_date >= start_date))"
+        },
+        {
+          "constraint_name": "plans_created_at_not_null",
+          "definition": "NOT NULL created_at"
+        },
+        {
+          "constraint_name": "plans_description_not_null",
+          "definition": "NOT NULL description"
+        },
+        {
+          "constraint_name": "plans_end_date_not_null",
+          "definition": "NOT NULL end_date"
+        },
+        {
+          "constraint_name": "plans_estimated_minutes_check",
+          "definition": "CHECK ((estimated_minutes >= 0))"
+        },
+        {
+          "constraint_name": "plans_estimated_minutes_not_null",
+          "definition": "NOT NULL estimated_minutes"
+        },
+        {
+          "constraint_name": "plans_id_not_null",
+          "definition": "NOT NULL id"
+        },
+        {
+          "constraint_name": "plans_improvement_not_null",
+          "definition": "NOT NULL improvement"
+        },
+        {
+          "constraint_name": "plans_pkey",
+          "definition": "PRIMARY KEY (id)"
+        },
+        {
+          "constraint_name": "plans_priority_check",
+          "definition": "CHECK ((priority = ANY (ARRAY['high'::text, 'medium'::text, 'low'::text])))"
+        },
+        {
+          "constraint_name": "plans_priority_not_null",
+          "definition": "NOT NULL priority"
+        },
+        {
+          "constraint_name": "plans_start_date_not_null",
+          "definition": "NOT NULL start_date"
+        },
+        {
+          "constraint_name": "plans_success_criteria_not_null",
+          "definition": "NOT NULL success_criteria"
+        },
+        {
+          "constraint_name": "plans_title_not_null",
+          "definition": "NOT NULL title"
+        },
+        {
+          "constraint_name": "plans_updated_at_not_null",
+          "definition": "NOT NULL updated_at"
+        },
+        {
+          "constraint_name": "plans_version_not_null",
+          "definition": "NOT NULL version"
+        }
+      ]
+    },
+    "plan_revisions": {
+      "columns": [
+        {
+          "column_name": "id",
+          "data_type": "uuid",
+          "udt_name": "uuid",
+          "is_nullable": "NO",
+          "column_default": "gen_random_uuid()"
+        },
+        {
+          "column_name": "plan_id",
+          "data_type": "uuid",
+          "udt_name": "uuid",
+          "is_nullable": "NO",
+          "column_default": null
+        },
+        {
+          "column_name": "version",
+          "data_type": "integer",
+          "udt_name": "int4",
+          "is_nullable": "NO",
+          "column_default": null
+        },
+        {
+          "column_name": "snapshot",
+          "data_type": "jsonb",
+          "udt_name": "jsonb",
+          "is_nullable": "NO",
+          "column_default": null
+        },
+        {
+          "column_name": "created_at",
+          "data_type": "timestamp with time zone",
+          "udt_name": "timestamptz",
+          "is_nullable": "NO",
+          "column_default": "now()"
+        }
+      ],
+      "constraints": [
+        {
+          "constraint_name": "plan_revisions_created_at_not_null",
+          "definition": "NOT NULL created_at"
+        },
+        {
+          "constraint_name": "plan_revisions_id_not_null",
+          "definition": "NOT NULL id"
+        },
+        {
+          "constraint_name": "plan_revisions_pkey",
+          "definition": "PRIMARY KEY (id)"
+        },
+        {
+          "constraint_name": "plan_revisions_plan_id_fkey",
+          "definition": "FOREIGN KEY (plan_id) REFERENCES plans(id)"
+        },
+        {
+          "constraint_name": "plan_revisions_plan_id_not_null",
+          "definition": "NOT NULL plan_id"
+        },
+        {
+          "constraint_name": "plan_revisions_plan_id_version_key",
+          "definition": "UNIQUE (plan_id, version)"
+        },
+        {
+          "constraint_name": "plan_revisions_snapshot_not_null",
+          "definition": "NOT NULL snapshot"
+        },
+        {
+          "constraint_name": "plan_revisions_version_check",
+          "definition": "CHECK ((version >= 1))"
+        },
+        {
+          "constraint_name": "plan_revisions_version_not_null",
+          "definition": "NOT NULL version"
+        }
+      ]
+    },
+    "tasks": {
+      "columns": [
+        {
+          "column_name": "id",
+          "data_type": "uuid",
+          "udt_name": "uuid",
+          "is_nullable": "NO",
+          "column_default": "gen_random_uuid()"
+        },
+        {
+          "column_name": "plan_id",
+          "data_type": "uuid",
+          "udt_name": "uuid",
+          "is_nullable": "NO",
+          "column_default": null
+        },
+        {
+          "column_name": "title",
+          "data_type": "text",
+          "udt_name": "text",
+          "is_nullable": "NO",
+          "column_default": null
+        },
+        {
+          "column_name": "description",
+          "data_type": "text",
+          "udt_name": "text",
+          "is_nullable": "NO",
+          "column_default": "''::text"
+        },
+        {
+          "column_name": "due_date",
+          "data_type": "date",
+          "udt_name": "date",
+          "is_nullable": "NO",
+          "column_default": null
+        },
+        {
+          "column_name": "priority",
+          "data_type": "text",
+          "udt_name": "text",
+          "is_nullable": "NO",
+          "column_default": null
+        },
+        {
+          "column_name": "tags",
+          "data_type": "ARRAY",
+          "udt_name": "_text",
+          "is_nullable": "NO",
+          "column_default": "'{}'::text[]"
+        },
+        {
+          "column_name": "estimated_minutes",
+          "data_type": "integer",
+          "udt_name": "int4",
+          "is_nullable": "NO",
+          "column_default": null
+        },
+        {
+          "column_name": "status",
+          "data_type": "text",
+          "udt_name": "text",
+          "is_nullable": "NO",
+          "column_default": "'pending'::text"
+        },
+        {
+          "column_name": "completion_cycle",
+          "data_type": "integer",
+          "udt_name": "int4",
+          "is_nullable": "NO",
+          "column_default": "1"
+        },
+        {
+          "column_name": "completed_at",
+          "data_type": "timestamp with time zone",
+          "udt_name": "timestamptz",
+          "is_nullable": "YES",
+          "column_default": null
+        },
+        {
+          "column_name": "created_at",
+          "data_type": "timestamp with time zone",
+          "udt_name": "timestamptz",
+          "is_nullable": "NO",
+          "column_default": "now()"
+        },
+        {
+          "column_name": "updated_at",
+          "data_type": "timestamp with time zone",
+          "udt_name": "timestamptz",
+          "is_nullable": "NO",
+          "column_default": "now()"
+        },
+        {
+          "column_name": "deleted_at",
+          "data_type": "timestamp with time zone",
+          "udt_name": "timestamptz",
+          "is_nullable": "YES",
+          "column_default": null
+        }
+      ],
+      "constraints": [
+        {
+          "constraint_name": "tasks_completion_cycle_not_null",
+          "definition": "NOT NULL completion_cycle"
+        },
+        {
+          "constraint_name": "tasks_created_at_not_null",
+          "definition": "NOT NULL created_at"
+        },
+        {
+          "constraint_name": "tasks_description_not_null",
+          "definition": "NOT NULL description"
+        },
+        {
+          "constraint_name": "tasks_due_date_not_null",
+          "definition": "NOT NULL due_date"
+        },
+        {
+          "constraint_name": "tasks_estimated_minutes_check",
+          "definition": "CHECK ((estimated_minutes >= 0))"
+        },
+        {
+          "constraint_name": "tasks_estimated_minutes_not_null",
+          "definition": "NOT NULL estimated_minutes"
+        },
+        {
+          "constraint_name": "tasks_id_not_null",
+          "definition": "NOT NULL id"
+        },
+        {
+          "constraint_name": "tasks_pkey",
+          "definition": "PRIMARY KEY (id)"
+        },
+        {
+          "constraint_name": "tasks_plan_id_fkey",
+          "definition": "FOREIGN KEY (plan_id) REFERENCES plans(id)"
+        },
+        {
+          "constraint_name": "tasks_plan_id_not_null",
+          "definition": "NOT NULL plan_id"
+        },
+        {
+          "constraint_name": "tasks_priority_check",
+          "definition": "CHECK ((priority = ANY (ARRAY['high'::text, 'medium'::text, 'low'::text])))"
+        },
+        {
+          "constraint_name": "tasks_priority_not_null",
+          "definition": "NOT NULL priority"
+        },
+        {
+          "constraint_name": "tasks_status_check",
+          "definition": "CHECK ((status = ANY (ARRAY['pending'::text, 'completed'::text])))"
+        },
+        {
+          "constraint_name": "tasks_status_not_null",
+          "definition": "NOT NULL status"
+        },
+        {
+          "constraint_name": "tasks_tags_not_null",
+          "definition": "NOT NULL tags"
+        },
+        {
+          "constraint_name": "tasks_title_not_null",
+          "definition": "NOT NULL title"
+        },
+        {
+          "constraint_name": "tasks_updated_at_not_null",
+          "definition": "NOT NULL updated_at"
+        }
+      ]
+    },
+    "execution_logs": {
+      "columns": [
+        {
+          "column_name": "id",
+          "data_type": "uuid",
+          "udt_name": "uuid",
+          "is_nullable": "NO",
+          "column_default": "gen_random_uuid()"
+        },
+        {
+          "column_name": "task_id",
+          "data_type": "uuid",
+          "udt_name": "uuid",
+          "is_nullable": "NO",
+          "column_default": null
+        },
+        {
+          "column_name": "started_at",
+          "data_type": "timestamp with time zone",
+          "udt_name": "timestamptz",
+          "is_nullable": "NO",
+          "column_default": null
+        },
+        {
+          "column_name": "ended_at",
+          "data_type": "timestamp with time zone",
+          "udt_name": "timestamptz",
+          "is_nullable": "NO",
+          "column_default": null
+        },
+        {
+          "column_name": "actual_minutes",
+          "data_type": "integer",
+          "udt_name": "int4",
+          "is_nullable": "NO",
+          "column_default": null
+        },
+        {
+          "column_name": "blocker_reason",
+          "data_type": "text",
+          "udt_name": "text",
+          "is_nullable": "NO",
+          "column_default": "''::text"
+        },
+        {
+          "column_name": "notes",
+          "data_type": "text",
+          "udt_name": "text",
+          "is_nullable": "NO",
+          "column_default": "''::text"
+        },
+        {
+          "column_name": "created_at",
+          "data_type": "timestamp with time zone",
+          "udt_name": "timestamptz",
+          "is_nullable": "NO",
+          "column_default": "now()"
+        }
+      ],
+      "constraints": [
+        {
+          "constraint_name": "execution_logs_actual_minutes_check",
+          "definition": "CHECK ((actual_minutes >= 0))"
+        },
+        {
+          "constraint_name": "execution_logs_actual_minutes_not_null",
+          "definition": "NOT NULL actual_minutes"
+        },
+        {
+          "constraint_name": "execution_logs_blocker_reason_not_null",
+          "definition": "NOT NULL blocker_reason"
+        },
+        {
+          "constraint_name": "execution_logs_check",
+          "definition": "CHECK ((ended_at >= started_at))"
+        },
+        {
+          "constraint_name": "execution_logs_created_at_not_null",
+          "definition": "NOT NULL created_at"
+        },
+        {
+          "constraint_name": "execution_logs_ended_at_not_null",
+          "definition": "NOT NULL ended_at"
+        },
+        {
+          "constraint_name": "execution_logs_id_not_null",
+          "definition": "NOT NULL id"
+        },
+        {
+          "constraint_name": "execution_logs_notes_not_null",
+          "definition": "NOT NULL notes"
+        },
+        {
+          "constraint_name": "execution_logs_pkey",
+          "definition": "PRIMARY KEY (id)"
+        },
+        {
+          "constraint_name": "execution_logs_started_at_not_null",
+          "definition": "NOT NULL started_at"
+        },
+        {
+          "constraint_name": "execution_logs_task_id_fkey",
+          "definition": "FOREIGN KEY (task_id) REFERENCES tasks(id)"
+        },
+        {
+          "constraint_name": "execution_logs_task_id_not_null",
+          "definition": "NOT NULL task_id"
+        }
+      ]
+    },
+    "completion_events": {
+      "columns": [
+        {
+          "column_name": "id",
+          "data_type": "uuid",
+          "udt_name": "uuid",
+          "is_nullable": "NO",
+          "column_default": "gen_random_uuid()"
+        },
+        {
+          "column_name": "task_id",
+          "data_type": "uuid",
+          "udt_name": "uuid",
+          "is_nullable": "NO",
+          "column_default": null
+        },
+        {
+          "column_name": "completion_cycle",
+          "data_type": "integer",
+          "udt_name": "int4",
+          "is_nullable": "NO",
+          "column_default": null
+        },
+        {
+          "column_name": "idempotency_key",
+          "data_type": "text",
+          "udt_name": "text",
+          "is_nullable": "NO",
+          "column_default": null
+        },
+        {
+          "column_name": "completed_at",
+          "data_type": "timestamp with time zone",
+          "udt_name": "timestamptz",
+          "is_nullable": "NO",
+          "column_default": "now()"
+        }
+      ],
+      "constraints": [
+        {
+          "constraint_name": "completion_events_completed_at_not_null",
+          "definition": "NOT NULL completed_at"
+        },
+        {
+          "constraint_name": "completion_events_completion_cycle_not_null",
+          "definition": "NOT NULL completion_cycle"
+        },
+        {
+          "constraint_name": "completion_events_id_not_null",
+          "definition": "NOT NULL id"
+        },
+        {
+          "constraint_name": "completion_events_idempotency_key_key",
+          "definition": "UNIQUE (idempotency_key)"
+        },
+        {
+          "constraint_name": "completion_events_idempotency_key_not_null",
+          "definition": "NOT NULL idempotency_key"
+        },
+        {
+          "constraint_name": "completion_events_pkey",
+          "definition": "PRIMARY KEY (id)"
+        },
+        {
+          "constraint_name": "completion_events_task_id_completion_cycle_key",
+          "definition": "UNIQUE (task_id, completion_cycle)"
+        },
+        {
+          "constraint_name": "completion_events_task_id_fkey",
+          "definition": "FOREIGN KEY (task_id) REFERENCES tasks(id)"
+        },
+        {
+          "constraint_name": "completion_events_task_id_not_null",
+          "definition": "NOT NULL task_id"
+        }
+      ]
+    },
+    "reviews": {
+      "columns": [
+        {
+          "column_name": "id",
+          "data_type": "uuid",
+          "udt_name": "uuid",
+          "is_nullable": "NO",
+          "column_default": "gen_random_uuid()"
+        },
+        {
+          "column_name": "plan_id",
+          "data_type": "uuid",
+          "udt_name": "uuid",
+          "is_nullable": "NO",
+          "column_default": null
+        },
+        {
+          "column_name": "next_plan_id",
+          "data_type": "uuid",
+          "udt_name": "uuid",
+          "is_nullable": "YES",
+          "column_default": null
+        },
+        {
+          "column_name": "period_start",
+          "data_type": "date",
+          "udt_name": "date",
+          "is_nullable": "NO",
+          "column_default": null
+        },
+        {
+          "column_name": "period_end",
+          "data_type": "date",
+          "udt_name": "date",
+          "is_nullable": "NO",
+          "column_default": null
+        },
+        {
+          "column_name": "reflection",
+          "data_type": "text",
+          "udt_name": "text",
+          "is_nullable": "NO",
+          "column_default": "''::text"
+        },
+        {
+          "column_name": "improvement",
+          "data_type": "text",
+          "udt_name": "text",
+          "is_nullable": "NO",
+          "column_default": null
+        },
+        {
+          "column_name": "created_at",
+          "data_type": "timestamp with time zone",
+          "udt_name": "timestamptz",
+          "is_nullable": "NO",
+          "column_default": "now()"
+        },
+        {
+          "column_name": "updated_at",
+          "data_type": "timestamp with time zone",
+          "udt_name": "timestamptz",
+          "is_nullable": "NO",
+          "column_default": "now()"
+        }
+      ],
+      "constraints": [
+        {
+          "constraint_name": "reviews_check",
+          "definition": "CHECK ((period_end >= period_start))"
+        },
+        {
+          "constraint_name": "reviews_check1",
+          "definition": "CHECK (((next_plan_id IS NULL) OR (next_plan_id <> plan_id)))"
+        },
+        {
+          "constraint_name": "reviews_created_at_not_null",
+          "definition": "NOT NULL created_at"
+        },
+        {
+          "constraint_name": "reviews_id_not_null",
+          "definition": "NOT NULL id"
+        },
+        {
+          "constraint_name": "reviews_improvement_not_null",
+          "definition": "NOT NULL improvement"
+        },
+        {
+          "constraint_name": "reviews_next_plan_id_fkey",
+          "definition": "FOREIGN KEY (next_plan_id) REFERENCES plans(id)"
+        },
+        {
+          "constraint_name": "reviews_period_end_not_null",
+          "definition": "NOT NULL period_end"
+        },
+        {
+          "constraint_name": "reviews_period_start_not_null",
+          "definition": "NOT NULL period_start"
+        },
+        {
+          "constraint_name": "reviews_pkey",
+          "definition": "PRIMARY KEY (id)"
+        },
+        {
+          "constraint_name": "reviews_plan_id_fkey",
+          "definition": "FOREIGN KEY (plan_id) REFERENCES plans(id)"
+        },
+        {
+          "constraint_name": "reviews_plan_id_not_null",
+          "definition": "NOT NULL plan_id"
+        },
+        {
+          "constraint_name": "reviews_reflection_not_null",
+          "definition": "NOT NULL reflection"
+        },
+        {
+          "constraint_name": "reviews_updated_at_not_null",
+          "definition": "NOT NULL updated_at"
+        }
+      ]
+    }
+  },
+  "relationships": [
+    {
+      "from": "plan_revisions.plan_id",
+      "to": "plans.id",
+      "type": "many-to-one"
+    },
+    {
+      "from": "tasks.plan_id",
+      "to": "plans.id",
+      "type": "many-to-one"
+    },
+    {
+      "from": "execution_logs.task_id",
+      "to": "tasks.id",
+      "type": "many-to-one"
+    },
+    {
+      "from": "completion_events.task_id",
+      "to": "tasks.id",
+      "type": "many-to-one"
+    },
+    {
+      "from": "reviews.plan_id",
+      "to": "plans.id",
+      "type": "many-to-one"
+    },
+    {
+      "from": "reviews.next_plan_id",
+      "to": "plans.id",
+      "type": "many-to-one"
+    }
+  ],
+  "businessRules": {
+    "planHistory": "Preserve original and revised plan snapshots",
+    "planIdentity": "Keep plan ID unchanged during updates",
+    "taskDeletion": "Soft delete using deleted_at",
+    "completion": "One completion event per task and completion cycle",
+    "idempotency": "Unique idempotency key",
+    "execution": "Never overwrite original estimated minutes",
+    "review": {
+      "planned": "Count non-deleted tasks",
+      "completed": "Count currently completed non-deleted tasks",
+      "overdue": "Count pending tasks overdue in Asia/Seoul",
+      "blocked": "Count distinct tasks with non-empty blocker reasons",
+      "estimated": "Sum task estimated_minutes",
+      "actual": "Sum execution actual_minutes",
+      "difference": "actual minus estimated",
+      "emptyResult": 0,
+      "evidence": "Each aggregate links to its source records"
+    },
+    "nextPlan": "Link review improvement to the next plan"
+  },
+  "security": {
+    "authentication": false,
+    "publicAccess": true,
+    "secrets": "Server environment variables only",
+    "xssProtection": "Render user input as text"
+  }
+}
