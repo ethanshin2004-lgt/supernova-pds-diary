@@ -1,4 +1,5 @@
-﻿import { api } from "./api.js";
+import { api } from "./api.js";
+import { downloadExport } from "./export.js";
 import { renderPlan, openPlanForm } from "./plan.js";
 import { renderTasks } from "./tasks.js";
 import { renderExecution } from "./execution.js";
@@ -127,7 +128,28 @@ function initialize() {
         openPlanForm(null, refresh);
     };
 
-    $("export-btn").disabled = true;
+    $("export-btn").disabled = false;
+
+    $("export-btn").onclick = async () => {
+        const button = $("export-btn");
+        const originalText = button.textContent;
+
+        button.disabled = true;
+        button.textContent = "내보내는 중...";
+
+        try {
+            const data = await downloadExport();
+
+            toast(`JSON 내보내기 완료 (${data.plans.length}개 계획)`);
+
+        } catch (error) {
+            toast(error.message, true);
+
+        } finally {
+            button.disabled = false;
+            button.textContent = originalText;
+        }
+    };
 
     switchTab("plan");
 
